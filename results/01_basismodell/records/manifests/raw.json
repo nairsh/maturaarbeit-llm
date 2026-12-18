@@ -1,0 +1,33 @@
+{
+  "dataset": "HuggingFaceFW/fineweb-edu",
+  "config": "sample-10BT",
+  "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "seed": 1337,
+  "shuffle_buffer": 10000,
+  "selection": "Erste Dokumente je Datenteil aus gemischter Quelle mit fester Version",
+  "split_rule": "SHA256 des Texts mit vereinheitlichten Leerzeichen; erste 64 Bits modulo 1000; 800/180/10/10",
+  "deduplication": "Gleiche Texte nach Vereinheitlichung der Leerzeichen; ähnliche Texte noch nicht erkannt",
+  "utf8_bytes": {
+    "train": 4000011938,
+    "finetune": 500000942,
+    "val": 10000282,
+    "test": 10001022
+  },
+  "documents": {
+    "train": 845506,
+    "finetune": 105403,
+    "val": 2072,
+    "test": 2039
+  },
+  "scanned_documents": 1061189,
+  "files": {
+    "train": "0a7fcb84aae33bad9d1459799a72d5c6b1e1f825aed20fe41a15c7d783e0cf18",
+    "finetune": "af4180c34821a4d16cc7fa7f0f009d456a0d91ec1b1ec54bd9200f7650c6fdf1",
+    "val": "9c33706d5e31401e7b97f3a40296e8e725cdd9406b3b42292370331d526df94c",
+    "test": "c8eb2c6e5744d62d6bd67644e99a7eb1063e29965a8745ca80e3f7ae4c0c7bc2"
+  },
+  "git": {
+    "commit": "unavailable",
+    "working_tree": "unavailable"
+  }
+}

@@ -7,6 +7,7 @@ import argparse
 import dataclasses
 import json
 import math
+import os
 import platform
 import signal
 import subprocess
@@ -168,6 +169,11 @@ def main():
             'cpu_rng': torch.get_rng_state(), 'device_type': args.device,
             'cuda_rng': torch.cuda.get_rng_state_all() if args.device == 'cuda' else [],
         })
+        interval = cfg.get('archive_interval', 1000)
+        if interval and step % interval == 0:
+            milestone = out / f'checkpoint-step-{step}.pt'
+            if not milestone.exists():
+                os.link(checkpoint_path, milestone)
 
     model.train()
     clock_start = time.perf_counter()
@@ -175,6 +181,7 @@ def main():
         while step < stop_at and not interrupted:
             if args.device == 'cuda':
                 torch.cuda.synchronize()
+                torch.cuda.reset_peak_memory_stats()
             timer = time.perf_counter()
             rate = learning_rate(step, cfg)
             for group in optimizer.param_groups:
@@ -199,6 +206,9 @@ def main():
             record = {'step': step, 'processed_target_tokens': step * tokens_per_step,
                       'train_loss': train_loss, 'learning_rate': rate,
                       'step_seconds': duration, 'training_tokens_per_second': tokens_per_step / duration}
+            if args.device == 'cuda':
+                record['peak_cuda_allocated_bytes'] = torch.cuda.max_memory_allocated()
+                record['peak_cuda_reserved_bytes'] = torch.cuda.max_memory_reserved()
             if step % cfg['eval_interval'] == 0 or step == stop_at:
                 record['val_loss'] = validate()
                 record['val_perplexity'] = math.exp(min(700, record['val_loss']))

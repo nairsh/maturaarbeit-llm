@@ -1,0 +1,16 @@
+{
+  "method": "Byte-Level-BPE; keine Textnormalisierung; kein zusätzliches Leerzeichen am Anfang",
+  "requested_vocab_size": 32000,
+  "actual_vocab_size": 32000,
+  "sample": {
+    "documents": 21405,
+    "utf8_bytes": 100008650
+  },
+  "train_sha256": "0a7fcb84aae33bad9d1459799a72d5c6b1e1f825aed20fe41a15c7d783e0cf18",
+  "raw_manifest_sha256": "6cdd41c5af04ea5ff4097e0b922627f80250c61f5c315f9fde679ef80903db9d",
+  "tokenizer_sha256": "5b714d3a5ff1aa068038083a48c79e89b55f78c5645857e920ccb0e7fca354d3",
+  "git": {
+    "commit": "unavailable",
+    "working_tree": "unavailable"
+  }
+}

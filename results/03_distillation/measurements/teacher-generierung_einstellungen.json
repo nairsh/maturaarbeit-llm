@@ -1,0 +1,18 @@
+{
+  "raw": "data/raw",
+  "tokenizer": "data/tokenizer.json",
+  "target_tokens": 50000000,
+  "prefix_tokens": 256,
+  "max_target_tokens": 512,
+  "max_tokens": 512,
+  "min_tokens": 32,
+  "ngram_size": 4,
+  "max_repeated_ngram_fraction": 0.5,
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "source_sha256": "af4180c34821a4d16cc7fa7f0f009d456a0d91ec1b1ec54bd9200f7650c6fdf1",
+  "tokenizer_sha256": "5b714d3a5ff1aa068038083a48c79e89b55f78c5645857e920ccb0e7fca354d3",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "provider": "streamlake/fp8",
+  "system_prompt": "Continue the supplied educational text in the same language and style. Write only the continuation. Do not repeat the supplied text, add a preamble, or describe your reasoning."
+}

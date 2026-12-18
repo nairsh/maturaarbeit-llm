@@ -2,11 +2,9 @@
 
 Diese Bedingungen halte ich bei allen Inferenzmessungen konstant:
 
-- feste Batch-Grösse, feste Anzahl Input-Tokens, feste Anzahl Output-Tokens
-- mindestens fünf Wiederholungen pro Messung, berichtet werden Median und Streuung
-- Aufwärmläufe vor der eigentlichen Messung, die nicht in die Auswertung einfliessen
-- dieselbe GPU, dieselben Treiber- und Bibliotheksversionen, keine weiteren Prozesse
-- dieselbe Inferenz-Implementierung für alle Präzisionsstufen
+- Batch-Grösse 1, 128 Eingabetokens, 32 Ausgabetokens
+- fünf Messläufe, zwei Aufwärmläufe
+- RTX 5090, greedy Decoding
 
 Erfasst werden pro Messung:
 
@@ -16,5 +14,4 @@ Erfasst werden pro Messung:
 - Latenz pro Token
 - Perplexity beziehungsweise Bits pro Byte
 
-Bei der Quantisierung halte ich zusätzlich fest, welche Tensoren quantisiert
-werden. Embedding und Ausgabeschicht bleiben voraussichtlich in FP16.
+Bei der Quantisierung werden die Gewichte der linearen Schichten quantisiert. Die Embeddings bleiben in FP16. Für MoE wird die Qualität mit BPB auf denselben 300 Testdokumenten gemessen.

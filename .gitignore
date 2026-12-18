@@ -2,8 +2,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+.env
+.env.*
 data/
 runs/
+quantized/
+*.sqlite3
 *.pt
 *.bin
 *.safetensors

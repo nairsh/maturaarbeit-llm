@@ -1,0 +1,13 @@
+{
+  "requests": 151998,
+  "accepted_student_tokens": 50341875,
+  "estimated_usd": 11.6649243216007,
+  "input_tokens": 43565178,
+  "output_tokens": 59120473,
+  "rejected": 356,
+  "files": {
+    "teacher": "3e896e169a6490b6e5acd549deb1e8e7c008048ed3e803a45784335f3933c01d",
+    "control": "89ee24da6f2318d70f29f8a5cf5e432bb4ae458007ae60d1a36484731c2f4365"
+  },
+  "completed_at": "2026-09-24T16:30:45.179384+00:00"
+}

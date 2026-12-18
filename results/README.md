@@ -1,18 +1,9 @@
-# Messwerte
+# Messdaten
 
-Pro Versuch eine Mappe. Dort kommen die Rohdaten der Messungen hinein
-(JSON oder CSV), dazu eine kurze Notiz, welcher Checkpoint und welche
-Einstellungen verwendet wurden.
+- [Basismodell](01_basismodell/README.md)
+- [Quantisierung](02_quantisierung/README.md)
+- [Distillation](03_distillation/README.md)
+- [Distillation-Nachtest](nachtest/distillation/README.md)
+- [Mixture of Experts](04_moe/README.md)
 
-```text
-basismodell/     Pretraining-Lauf und Perplexity des Ausgangsmodells
-distillation/    Control-Modell und Distilled Student, dazu der Teacher
-quantisierung/   FP16, INT8 und INT4 am selben Checkpoint
-moe/             OLMoE gegen die dichten OLMo-Modelle
-```
-
-Bei den Inferenzmessungen halte ich jede Wiederholung einzeln fest und
-berichte Median und Streuung, nicht einen Einzelwert. Läufe, die ich für die
-Auswertung ausschliesse, bleiben mit der Begründung stehen.
-
-Noch sind hier keine Ergebnisse. Der Hauptlauf steht aus.
+Die JSON-Dateien enthalten die Messwerte, Prüfsummen und Einstellungen. Für die Diagramme zum Trainingsverlauf sind die aufgezeichneten Validierungswerte enthalten.

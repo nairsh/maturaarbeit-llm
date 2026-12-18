@@ -1,0 +1,55 @@
+{
+  "tokenizer_sha256": "5b714d3a5ff1aa068038083a48c79e89b55f78c5645857e920ccb0e7fca354d3",
+  "vocab_size": 32000,
+  "raw_manifest_sha256": "6cdd41c5af04ea5ff4097e0b922627f80250c61f5c315f9fde679ef80903db9d",
+  "source": {
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "config": "sample-10BT",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "seed": 1337,
+    "shuffle_buffer": 10000,
+    "selection": "Erste Dokumente je Datenteil aus gemischter Quelle mit fester Version",
+    "split_rule": "SHA256 des Texts mit vereinheitlichten Leerzeichen; erste 64 Bits modulo 1000; 800/180/10/10",
+    "deduplication": "Gleiche Texte nach Vereinheitlichung der Leerzeichen; ähnliche Texte noch nicht erkannt",
+    "utf8_bytes": {
+      "train": 4000011938,
+      "finetune": 500000942,
+      "val": 10000282,
+      "test": 10001022
+    },
+    "documents": {
+      "train": 845506,
+      "finetune": 105403,
+      "val": 2072,
+      "test": 2039
+    },
+    "scanned_documents": 1061189,
+    "files": {
+      "train": "0a7fcb84aae33bad9d1459799a72d5c6b1e1f825aed20fe41a15c7d783e0cf18",
+      "finetune": "af4180c34821a4d16cc7fa7f0f009d456a0d91ec1b1ec54bd9200f7650c6fdf1",
+      "val": "9c33706d5e31401e7b97f3a40296e8e725cdd9406b3b42292370331d526df94c",
+      "test": "c8eb2c6e5744d62d6bd67644e99a7eb1063e29965a8745ca80e3f7ae4c0c7bc2"
+    },
+    "git": {
+      "commit": "unavailable",
+      "working_tree": "unavailable"
+    }
+  },
+  "dtype": "<u2",
+  "tokens": {
+    "train": 600000001,
+    "val": 2171921,
+    "test": 2175427
+  },
+  "files": {
+    "train": "55097241870db1eaf3ee8a3f24c02a1a96fd4f92b9004f37ee6bab5ca020c073",
+    "val": "bf6bd501caefce03fed3dee562e056e5ce556a2e1b1ce8b8117d4aa65d073e7a",
+    "test": "53a9f6ed8d2949f110805e3f41be9c1c8dee765c3583bcce17066562d8623853"
+  },
+  "train_target_tokens": 600000000,
+  "eos_id": 0,
+  "git": {
+    "commit": "unavailable",
+    "working_tree": "unavailable"
+  }
+}

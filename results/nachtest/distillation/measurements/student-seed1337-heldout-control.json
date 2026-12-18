@@ -1,0 +1,13 @@
+{
+  "pairs": 2000,
+  "tokens": 676176,
+  "utf8_bytes": 3131329,
+  "nll_nats": 2569134.575202942,
+  "mean_loss": 3.7995057133097623,
+  "perplexity": 44.67909475255009,
+  "bits_per_byte": 1.1836755930218952,
+  "checkpoint_sha256": "d9edfbe4fce5ee9eb524880463849bea49436a501ae2f1b319c08c0571355f55",
+  "pairs_sha256": "f202162e9b08fa01af2e46c2d76a8283e4947d83f596cb598698ea1c9b2334d4",
+  "tokenizer_sha256": "5b714d3a5ff1aa068038083a48c79e89b55f78c5645857e920ccb0e7fca354d3",
+  "scoring": "continuation only; EOS and prefix as context"
+}

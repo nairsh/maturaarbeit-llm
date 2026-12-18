@@ -1,0 +1,228 @@
+{
+  "checkpoint_sha256": "161cfbe96ca708db2986f1edc10293ddf516cb41820c7dc4e36c295c20f86cf9",
+  "tokenizer_sha256": "5b714d3a5ff1aa068038083a48c79e89b55f78c5645857e920ccb0e7fca354d3",
+  "workload": {
+    "batch_size": 1,
+    "input_tokens": 128,
+    "output_tokens": 32,
+    "warmups": 2,
+    "repetitions": 5,
+    "stride": 512
+  },
+  "prompt_document_sha256": "c8eb2c6e5744d62d6bd67644e99a7eb1063e29965a8745ca80e3f7ae4c0c7bc2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "variants": {
+    "fp16": {
+      "individual_measurements": [
+        {
+          "seconds": 0.10041455703321844,
+          "generated_tokens": 32,
+          "tokens_per_second": 318.6788942305844,
+          "latency_ms_per_token": 3.1379549072880764,
+          "peak_cuda_allocated_bytes": 72457216,
+          "peak_cuda_reserved_bytes": 81788928
+        },
+        {
+          "seconds": 0.10068383696489036,
+          "generated_tokens": 32,
+          "tokens_per_second": 317.8265843320887,
+          "latency_ms_per_token": 3.1463699051528238,
+          "peak_cuda_allocated_bytes": 72457216,
+          "peak_cuda_reserved_bytes": 81788928
+        },
+        {
+          "seconds": 0.10047342698089778,
+          "generated_tokens": 32,
+          "tokens_per_second": 318.4921721251123,
+          "latency_ms_per_token": 3.1397945931530558,
+          "peak_cuda_allocated_bytes": 72457216,
+          "peak_cuda_reserved_bytes": 81788928
+        },
+        {
+          "seconds": 0.10049387696199119,
+          "generated_tokens": 32,
+          "tokens_per_second": 318.42736062519555,
+          "latency_ms_per_token": 3.1404336550622247,
+          "peak_cuda_allocated_bytes": 72457216,
+          "peak_cuda_reserved_bytes": 81788928
+        },
+        {
+          "seconds": 0.10439934895839542,
+          "generated_tokens": 32,
+          "tokens_per_second": 306.51532140063864,
+          "latency_ms_per_token": 3.262479654949857,
+          "peak_cuda_allocated_bytes": 72457216,
+          "peak_cuda_reserved_bytes": 81788928
+        }
+      ],
+      "median_tokens_per_second": 318.42736062519555,
+      "stdev_tokens_per_second": 5.305051890014772,
+      "median_latency_ms_per_token": 3.1404336550622247,
+      "stdev_latency_ms_per_token": 0.05435713397137773,
+      "peak_cuda_allocated_bytes": 72457216,
+      "weight_file_bytes": 60791639,
+      "fineweb_test": {
+        "documents": 2039,
+        "tokens": 2173387,
+        "utf8_bytes": 10001022,
+        "nll_nats": 7977986.5361328125,
+        "perplexity": 39.28182947472505,
+        "bits_per_byte": 1.1508625430438737,
+        "stride": 512,
+        "corpus_sha256": "c8eb2c6e5744d62d6bd67644e99a7eb1063e29965a8745ca80e3f7ae4c0c7bc2"
+      },
+      "wikitext_test": {
+        "documents": 2891,
+        "tokens": 293712,
+        "utf8_bytes": 1278143,
+        "nll_nats": 1397357.625,
+        "perplexity": 116.46346002953125,
+        "bits_per_byte": 1.5772577215036814,
+        "stride": 512,
+        "corpus_sha256": "c54142343ef82a8de58a5c59b68adb59ac726db669450e24d3de549ef29e9966"
+      }
+    },
+    "int8": {
+      "individual_measurements": [
+        {
+          "seconds": 0.1820139919873327,
+          "generated_tokens": 32,
+          "tokens_per_second": 175.81065966745592,
+          "latency_ms_per_token": 5.687937249604147,
+          "peak_cuda_allocated_bytes": 54837760,
+          "peak_cuda_reserved_bytes": 90177536
+        },
+        {
+          "seconds": 0.18168219202198088,
+          "generated_tokens": 32,
+          "tokens_per_second": 176.13173665434678,
+          "latency_ms_per_token": 5.6775685006869026,
+          "peak_cuda_allocated_bytes": 54837760,
+          "peak_cuda_reserved_bytes": 90177536
+        },
+        {
+          "seconds": 0.18175743101164699,
+          "generated_tokens": 32,
+          "tokens_per_second": 176.0588264363697,
+          "latency_ms_per_token": 5.679919719113968,
+          "peak_cuda_allocated_bytes": 54837760,
+          "peak_cuda_reserved_bytes": 90177536
+        },
+        {
+          "seconds": 0.1812197209801525,
+          "generated_tokens": 32,
+          "tokens_per_second": 176.58122320751556,
+          "latency_ms_per_token": 5.663116280629765,
+          "peak_cuda_allocated_bytes": 54837760,
+          "peak_cuda_reserved_bytes": 90177536
+        },
+        {
+          "seconds": 0.18154977192170918,
+          "generated_tokens": 32,
+          "tokens_per_second": 176.26020490843445,
+          "latency_ms_per_token": 5.673430372553412,
+          "peak_cuda_allocated_bytes": 54837760,
+          "peak_cuda_reserved_bytes": 90177536
+        }
+      ],
+      "median_tokens_per_second": 176.13173665434678,
+      "stdev_tokens_per_second": 0.2829221489378947,
+      "median_latency_ms_per_token": 5.6775685006869026,
+      "stdev_latency_ms_per_token": 0.00911232238473782,
+      "peak_cuda_allocated_bytes": 54837760,
+      "weight_file_bytes": 43292578,
+      "fineweb_test": {
+        "documents": 2039,
+        "tokens": 2173387,
+        "utf8_bytes": 10001022,
+        "nll_nats": 7978415.927001953,
+        "perplexity": 39.28959105847488,
+        "bits_per_byte": 1.1509244847211855,
+        "stride": 512,
+        "corpus_sha256": "c8eb2c6e5744d62d6bd67644e99a7eb1063e29965a8745ca80e3f7ae4c0c7bc2"
+      },
+      "wikitext_test": {
+        "documents": 2891,
+        "tokens": 293712,
+        "utf8_bytes": 1278143,
+        "nll_nats": 1397359.3203125,
+        "perplexity": 116.46413226127322,
+        "bits_per_byte": 1.5772596350759,
+        "stride": 512,
+        "corpus_sha256": "c54142343ef82a8de58a5c59b68adb59ac726db669450e24d3de549ef29e9966"
+      }
+    },
+    "int4": {
+      "individual_measurements": [
+        {
+          "seconds": 0.20090107701253146,
+          "generated_tokens": 32,
+          "tokens_per_second": 159.28237158232835,
+          "latency_ms_per_token": 6.278158656641608,
+          "peak_cuda_allocated_bytes": 57691136,
+          "peak_cuda_reserved_bytes": 115343360
+        },
+        {
+          "seconds": 0.20124552701599896,
+          "generated_tokens": 32,
+          "tokens_per_second": 159.00974533190995,
+          "latency_ms_per_token": 6.2889227192499675,
+          "peak_cuda_allocated_bytes": 57691136,
+          "peak_cuda_reserved_bytes": 115343360
+        },
+        {
+          "seconds": 0.2005816459422931,
+          "generated_tokens": 32,
+          "tokens_per_second": 159.5360325700305,
+          "latency_ms_per_token": 6.26817643569666,
+          "peak_cuda_allocated_bytes": 57691136,
+          "peak_cuda_reserved_bytes": 115343360
+        },
+        {
+          "seconds": 0.20080714602954686,
+          "generated_tokens": 32,
+          "tokens_per_second": 159.3568786406212,
+          "latency_ms_per_token": 6.275223313423339,
+          "peak_cuda_allocated_bytes": 57691136,
+          "peak_cuda_reserved_bytes": 115343360
+        },
+        {
+          "seconds": 0.20074989495333284,
+          "generated_tokens": 32,
+          "tokens_per_second": 159.40232500464748,
+          "latency_ms_per_token": 6.273434217291651,
+          "peak_cuda_allocated_bytes": 57691136,
+          "peak_cuda_reserved_bytes": 115343360
+        }
+      ],
+      "median_tokens_per_second": 159.3568786406212,
+      "stdev_tokens_per_second": 0.19522383311208164,
+      "median_latency_ms_per_token": 6.275223313423339,
+      "stdev_latency_ms_per_token": 0.00769716070367641,
+      "peak_cuda_allocated_bytes": 57691136,
+      "weight_file_bytes": 46305898,
+      "fineweb_test": {
+        "documents": 2039,
+        "tokens": 2173387,
+        "utf8_bytes": 10001022,
+        "nll_nats": 8096104.21496582,
+        "perplexity": 41.475767492273704,
+        "bits_per_byte": 1.1679015806036046,
+        "stride": 512,
+        "corpus_sha256": "c8eb2c6e5744d62d6bd67644e99a7eb1063e29965a8745ca80e3f7ae4c0c7bc2"
+      },
+      "wikitext_test": {
+        "documents": 2891,
+        "tokens": 293712,
+        "utf8_bytes": 1278143,
+        "nll_nats": 1411629.95703125,
+        "perplexity": 122.2625185443793,
+        "bits_per_byte": 1.5933675172334276,
+        "stride": 512,
+        "corpus_sha256": "c54142343ef82a8de58a5c59b68adb59ac726db669450e24d3de549ef29e9966"
+      }
+    }
+  }
+}

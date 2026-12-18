@@ -1,0 +1,16 @@
+{
+  "split": "external",
+  "documents": 2891,
+  "tokens": 293712,
+  "utf8_bytes": 1278143,
+  "nll_nats": 1447984.3598456383,
+  "perplexity": 138.37206845327003,
+  "bits_per_byte": 1.6344022971092302,
+  "stride": 512,
+  "context": 1024,
+  "scoring": "Rohtext; EOS nur als Anfangskontext; kein Chatformat",
+  "precision": "float32",
+  "checkpoint_sha256": "93018383edc46d609f4985d37988c8dc30edce39f54ab2c30bbee08069d8e08b",
+  "tokenizer_sha256": "5b714d3a5ff1aa068038083a48c79e89b55f78c5645857e920ccb0e7fca354d3",
+  "corpus_sha256": "c54142343ef82a8de58a5c59b68adb59ac726db669450e24d3de549ef29e9966"
+}

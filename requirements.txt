@@ -2,3 +2,7 @@ torch==2.10.0
 numpy==2.2.6
 tokenizers==0.22.2
 datasets==4.5.0
+torchao==0.18.0
+transformers==4.56.2
+accelerate==1.10.1
+matplotlib==3.11.2

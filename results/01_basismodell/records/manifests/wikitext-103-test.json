@@ -1,0 +1,14 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "config": "wikitext-103-v1",
+  "split": "test",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "source_parquet_sha256": "abdfc9f83b1103b502924072460d4c92f277c9b49c313cef3e48cfcf7428e125",
+  "text_sha256": "c54142343ef82a8de58a5c59b68adb59ac726db669450e24d3de549ef29e9966",
+  "nonempty_documents": 2891,
+  "utf8_bytes": 1278143,
+  "exact_overlaps_removed": 0,
+  "format": "JSON Lines, text field",
+  "normalization": "Empty or whitespace-only rows omitted; exact normalized overlaps with FineWeb removed; original text otherwise retained.",
+  "fineweb_raw_manifest_sha256": "6cdd41c5af04ea5ff4097e0b922627f80250c61f5c315f9fde679ef80903db9d"
+}

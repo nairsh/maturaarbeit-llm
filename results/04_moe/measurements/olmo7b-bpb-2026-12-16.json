@@ -1,0 +1,19 @@
+{
+  "model": "../models/olmo7b",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "documents": 300,
+  "tokens_scored": 280866,
+  "expected_tokens": 280866,
+  "utf8_bytes": 1354551,
+  "nll_nats": 602039.4032174327,
+  "bits_per_byte": 0.6412156215908749,
+  "test_file_sha256": "f8fb7b22701e7f49dfa7f0347785bef0fc6e40237c4160a7165b4d7d2c18d853",
+  "precision": "bfloat16",
+  "stride": 512,
+  "context": 1024,
+  "bos_prepended": true,
+  "torch": "2.10.0+cu128",
+  "transformers": "4.56.2",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "nvidia_smi": "Wed Dec 16 21:10:23 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000000:41:00.0 Off |                  N/A |\n| 30%   38C    P1            439W /  600W |   16726MiB /  32607MiB |     78%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            5285      C   python                                16716MiB |\n+-----------------------------------------------------------------------------------------+\n"
+}
