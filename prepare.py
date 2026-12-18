@@ -1,8 +1,4 @@
-"""Texte aufteilen, einen Tokenizer lernen und Texte in Token-IDs umwandeln.
-
-Mit «demo» lässt sich der Ablauf ohne Download ausprobieren.
-Die Schritte «fetch», «tokenizer» und «encode» bereiten die echten Daten vor.
-"""
+"""Texte aufteilen, einen Tokenizer lernen und Texte in Token-IDs umwandeln."""
 import argparse
 import json
 from contextlib import ExitStack
@@ -12,45 +8,6 @@ import numpy as np
 from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
 
 from common import document_key, git_state, rows, save_json, sha256, split_for
-
-
-def demo(args):
-    # Kurze erfundene Texte, damit der ganze Ablauf auf einem Laptop läuft.
-    # Diese Daten sind nur zum Ausprobieren und keine Versuchsdaten.
-    root = Path(args.out)
-    root.mkdir(parents=True, exist_ok=False)
-    raw = root / 'raw'
-    raw.mkdir()
-    targets = {'train': 64, 'finetune': 4, 'val': 4, 'test': 4}
-    documents = {name: [] for name in targets}
-    number = 0
-    while any(len(documents[name]) < targets[name] for name in targets):
-        text = (
-            f'Beispiel {number}. Das Modell lernt, das nächste Zeichen vorherzusagen. '
-            'Beim Training liest es kurze Texte und passt seine Gewichte an. '
-            'Andere Texte bleiben für die spätere Auswertung übrig. '
-            'In meiner Maturaarbeit untersuche ich Qualität, Speicher und Geschwindigkeit. '
-            'Dieser kleine Text dient nur dazu, den Programmablauf auszuprobieren. '
-        )
-        key = document_key(text)
-        split = split_for(key)
-        if len(documents[split]) < targets[split]:
-            documents[split].append({'text': text, 'document_sha256': key})
-        number += 1
-    for name, records in documents.items():
-        (raw / f'{name}.jsonl').write_text(
-            ''.join(json.dumps(record, ensure_ascii=False) + '\n' for record in records), encoding='utf-8')
-    save_json(raw / 'manifest.json', {
-        'dataset': 'Erfundene Demotexte; keine Forschungsdaten',
-        'documents': {name: len(records) for name, records in documents.items()},
-        'files': {name: sha256(raw / f'{name}.jsonl') for name in targets},
-    })
-    # 256 Byte-Werte und zwei Sonderzeichen; das grosse Modell nutzt 32'000 Tokens.
-    train_tokenizer(argparse.Namespace(raw=raw, out=root / 'tokenizer.json',
-                                      vocab_size=258, sample_bytes=100_000))
-    encode(argparse.Namespace(raw=raw, out=root / 'encoded', tokenizer=root / 'tokenizer.json',
-                             train_tokens=8192))
-    print(f'Demodaten gespeichert in {root}. Weiter mit den Befehlen in README.md.')
 
 
 def fetch(args):
@@ -186,9 +143,6 @@ def encode(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    p = sub.add_parser('demo', help='Kleine Beispieldaten ohne Download vorbereiten.')
-    p.add_argument('--out', default='data/demo', help='Neuer Ordner für die Demodaten.')
-    p.set_defaults(function=demo)
     p = sub.add_parser('fetch', help='FineWeb-Edu laden und in getrennte Datenteile aufteilen.')
     p.add_argument('--dataset', default='HuggingFaceFW/fineweb-edu')
     p.add_argument('--config', default='sample-10BT')

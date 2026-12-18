@@ -49,11 +49,12 @@ def plot_quantization():
 
 
 def plot_distillation():
+    base = RESULTS / "01_basismodell/measurements"
     original = RESULTS / "03_distillation/measurements"
     followup = RESULTS / "nachtest/distillation/measurements"
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
     for ax, corpus, title in zip(axes, ("fineweb", "wikitext"), ("FineWeb-Edu", "WikiText-103")):
-        baseline = read(followup / f"base-{corpus}.json")["perplexity"]
+        baseline = read(base / f"basismodell_{corpus}-test.json")["perplexity"]
         ax.axhline(baseline, color=COLORS[0], linestyle="--", label="Basismodell")
         ax.text(1.3, baseline, f"{baseline:.2f}".replace(".", ","), color=COLORS[0], va="bottom",
                 bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})

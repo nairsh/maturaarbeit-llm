@@ -49,7 +49,7 @@ def main():
     parser.add_argument('--config', default='configs/pretrain.json', help='JSON-Datei mit den Trainingseinstellungen.')
     parser.add_argument('--data', default='data/encoded', help='Ordner mit den vorbereiteten Token-IDs.')
     parser.add_argument('--out', required=True, help='Ordner für Modellstände und Trainingsverlauf.')
-    parser.add_argument('--device', choices=['cpu', 'cuda'], default='cuda', help='CPU für die Demo, CUDA für die NVIDIA-GPU.')
+    parser.add_argument('--device', choices=['cpu', 'cuda'], default='cuda', help='Gerät für das Training.')
     parser.add_argument('--resume', action='store_true', help='Den letzten Modellstand im Ausgabeordner fortsetzen.')
     parser.add_argument('--stop-after', type=int, help='Nach dieser Anzahl zusätzlicher Trainingsschritte speichern und stoppen.')
     args = parser.parse_args()
@@ -57,7 +57,7 @@ def main():
         parser.error('--stop-after muss positiv sein')
     cfg = json.loads(Path(args.config).read_text())
     if args.device == 'cuda' and not torch.cuda.is_available():
-        raise RuntimeError('Keine CUDA-GPU gefunden. Für die kleine Demo --device cpu verwenden.')
+        raise RuntimeError('Keine CUDA-GPU gefunden. Für CPU-Training --device cpu verwenden.')
     if args.device == 'cuda' and cfg['precision'] == 'bfloat16' and not torch.cuda.is_bf16_supported():
         raise RuntimeError('Diese GPU unterstützt die eingestellte BF16-Präzision nicht.')
     data_root, out = Path(args.data), Path(args.out)
